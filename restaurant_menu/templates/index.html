@@ -6,7 +6,12 @@
 </head>
 <body>
     <h1>Main Page</h1>
-    <h3> {{ meals }}</h3>
-    <h4> {{ ingredients }}</h4>
+    {% for meal in meals %}
+    <h2>{{ meal.1 }}</h2>
+    {% for row in item_list %}
+    <h3>{{ row.meal }}</h3>
+    {{ row.description }}
+    {% endfor %}
+    {% endfor %}
 </body>
 </html>

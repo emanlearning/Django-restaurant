@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from django.views import generic
-from .models import item
+from .models import item, MEAL_TYPE
 
 
 class MenuItems(generic.ListView):
@@ -8,8 +8,10 @@ class MenuItems(generic.ListView):
     template_name = 'index.html'
 
     def get_context_data(self, **kwargs):
-        context = {"meals": ["pizza", "pasta"],
-                   "ingredients": ["things"]}
+        context = super().get_context_data(**kwargs)
+        context["meals"] = MEAL_TYPE
+
+
         return context
 
 class MenuItemDetail(generic.DetailView):
